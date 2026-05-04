@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monsieur Elec — électricien — Bordeaux</title>
+  <meta name="description" content="Monsieur Elec, votre électricien local à Bordeaux. Interventions rapides et professionnelles pour tous vos besoins électriques." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1A237E;
+      --secondary: #00B8D4;
+      --background: #F5F7FA;
+      --text: #222B45;
+      --cta: #FFB300;
+      --radius: 4px;
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Source Sans Pro', sans-serif;
+      --section-padding: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--background);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-heading); }
+
+    img { max-width: 100%; display: block; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--primary);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      height: 60px;
+    }
+
+    .nav-brand {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-brand span { color: var(--cta); }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.88);
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--cta); }
+
+    .nav-cta-btn {
+      background: var(--cta);
+      color: #fff !important;
+      padding: 7px 16px;
+      border-radius: var(--radius);
+      font-weight: 700 !important;
+      transition: opacity 0.2s !important;
+    }
+
+    .nav-cta-btn:hover { opacity: 0.88; }
+
+    .hamburger {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 60px; left: 0; right: 0;
+      background: var(--primary);
+      z-index: 999;
+      flex-direction: column;
+      padding: 16px 20px 24px;
+      gap: 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: rgba(255,255,255,0.9);
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    @media (min-width: 768px) {
+      .hamburger { display: none; }
+      .nav-links { display: flex; }
+      .mobile-menu { display: none !important; }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary) 0%, #283593 60%, #1565C0 100%);
+      padding-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(0,184,212,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,179,0,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text { flex: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,184,212,0.15);
+      border: 1px solid rgba(0,184,212,0.4);
+      color: var(--secondary);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+
+    .hero-badge::before { content: '⚡'; font-size: 0.9rem; }
+
+    #hero h1 {
+      font-size: clamp(1.6rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    #hero h1 em {
+      font-style: normal;
+      color: var(--cta);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      color: rgba(255,255,255,0.82);
+      line-height: 1.65;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--cta);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px 28px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.2s, transform 0.2s;
+      width: 100%;
+    }
+
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+    }
+
+    .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-icon-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 340px;
+      width: 100%;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-stat {
+      background: rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .hero-stat .stat-num {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--cta);
+      line-height: 1;
+    }
+
+    .hero-stat .stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 6px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    @media (min-width: 768px) {
+      .hero-inner { flex-direction: row; align-items: center; padding: 80px 40px; }
+      .hero-btns { flex-direction: row; width: auto; }
+      .btn-primary, .btn-secondary { width: auto; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-inner { padding: 100px 60px; }
+    }
+
+    /* ── SECTION BASE ── */
+    .section {
+      padding: 64px 20px;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 4px;
+      background: var(--cta);
+      border-radius: 2px;
+      margin-bottom: 40px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: #fff; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--background);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border-left: 4px solid var(--secondary);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: radial-gradient(circle at top right, rgba(0,184,212,0.08), transparent 70%);
+    }
+
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,35,126,0.1); }
+
+    .service-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.6;
+      opacity: 0.85;
+    }
+
+    @media (min-width: 600px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* ── ZONE INTERVENTION ── */
+    #zone-intervention { background: var(--background); }
+
+    .zone-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .zone-text p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .zone-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .zone-tag {
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius);
+    }
+
+    .zone-map {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .zone-map iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+      .zone-inner { grid-template-columns: 1fr 1fr; }
+      .zone-map iframe { height: 380px; }
+    }
+
+    /* ── REVIEWS ── */
+    #avis-clients { background: var(--primary); }
+
+    #avis-clients .section-title { color: #fff; }
+    #avis-clients .section-label { color: var(--cta); }
+    #avis-clients .section-divider { background: var(--cta); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      backdrop-filter: blur(4px);
+      transition: transform 0.2s;
+    }
+
+    .review-card:hover { transform: translateY(-2px); }
+
+    .review-stars { color: var(--cta); font-size: 1.1rem; margin-bottom: 14px; letter-spacing: 2px; }
+
+    .review-text {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.7;
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .review-text::before { content: '\201C'; }
+    .review-text::after { content: '\201D'; }
+
+    .review-author {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .reviews-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      width: fit-content;
+    }
+
+    .summary-score {
+      font-family: var(--font-heading);
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--cta);
+      line-height: 1;
+    }
+
+    .summary-right { display: flex; flex-direction: column; gap: 4px; }
+
+    .summary-stars { color: var(--cta); font-size: 1.1rem; letter-spacing: 2px; }
+
+    .summary-count {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      font-weight: 600;
+    }
+
+    @media (min-width: 768px) {
+      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ── PRESENTATION (ABOUT) ── */
+    #presentation { background: #fff; }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .about-feature::before {
+      content: '✓';
+      width: 24px; height: 24px;
+      background: var(--secondary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .about-visual {
+      background: linear-gradient(135deg, var(--primary) 0%, #283593 100%);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .about-visual .big-icon { font-size: 4rem; margin-bottom: 16px; }
+
+    .about-visual h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--cta);
+    }
+
+    .about-visual p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    @media (min-width: 768px) {
+      .about-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── DEVIS RAPIDE ── */
+    #devis-rapide {
+      background: linear-gradient(135deg, var(--secondary) 0%, #0097A7 100%);
+      padding: 64px 20px;
+      text-align: center;
+    }
+
+    #devis-rapide h2 {
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    #devis-rapide p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 32px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.65;
+    }
+
+    .devis-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-devis {
+      background: var(--cta);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px 36px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.2s, transform 0.2s;
+      width: 100%;
+      max-width: 320px;
+      display: block;
+    }
+
+    .btn-devis:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-tel {
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,0.6);
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+      max-width: 320px;
+      display: block;
+    }
+
+    .btn-tel:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+    @media (min-width: 768px) {
+      .devis-actions { flex-direction: row; justify-content: center; }
+      .btn-devis, .btn-tel { width: auto; max-width: none; }
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--background); }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      background: var(--primary);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-text {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .contact-detail-text strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .contact-detail-text a { color: var(--secondary); font-weight: 600; }
+
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+
+    .hours-table tr { border-bottom: 1px solid rgba(0,0,0,0.06); }
+
+    .hours-table td {
+      padding: 8px 4px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .hours-table td:first-child {
+      font-weight: 700;
+      font-family: var(--font-heading);
+      color: var(--primary);
+      text-transform: capitalize;
+      width: 50%;
+    }
+
+    .hours-closed { color: #e53935 !important; font-weight: 600 !important; }
+
+    .contact-form-wrap { background: #fff; border-radius: var(--radius); padding: 32px 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+
+    .contact-form-wrap h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .contact-form-wrap .form-note {
+      font-size: 0.88rem;
+      color: var(--text);
+      opacity: 0.75;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid rgba(26,35,126,0.2);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--background);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--secondary); }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    @media (min-width: 768px) {
+      .contact-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0D1257;
+      color: rgba(255,255,255,0.75);
+      padding: 48px 20px 28px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .footer-brand .nav-brand { font-size: 1.2rem; margin-bottom: 10px; display: block; }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cta);
+      margin-bottom: 14px;
+    }
+
+    .footer-col p, .footer-col a {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .footer-col a:hover { color: var(--secondary); }
+
+    .footer-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      margin-top: 12px;
+    }
+
+    .footer-rating .stars { color: var(--cta); font-size: 1rem; letter-spacing: 1px; }
+
+    .footer-rating .score {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .footer-rating .count {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 32px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    @media (min-width: 768px) {
+      .footer-inner { grid-template-columns: 1.5fr 1fr 1fr; }
+      .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+
+    /* ── FADE IN ANIMATION ── */
+    .fade-in {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .fade-in.visible { opacity: 1; }
+
+    /* ── MODAL ── */
+    #purchase-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #purchase-modal.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      width: 90%;
+      max-width: 420px;
+      position: relative;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px; right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: #888;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+    }
+
+    .modal-close:hover { color: var(--text); }
+
+    .modal-card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-right: 24px;
+    }
+
+    .modal-card p {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .modal-cta {
+      display: block;
+      width: 100%;
+      background: var(--cta);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.2s;
+    }
+
+    .modal-cta:hover { opacity: 0.9; }
+
+    /* ── TRUST SIGNALS ── */
+    .trust-bar {
+      background: var(--primary);
+      padding: 20px;
+    }
+
+    .trust-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.88);
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .trust-item span:first-child { font-size: 1.1rem; }
+
+    .trust-sep {
+      width: 1px;
+      height: 20px;
+      background: rgba(255,255,255,0.2);
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .trust-sep { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <a href="#hero" class="nav-brand">Monsieur <span>Elec</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#zone-intervention">Zone</a></li>
+      <li><a href="#avis-clients">Avis</a></li>
+      <li><a href="#presentation">À propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta-btn">Devis gratuit</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" role="menu">
+    <a href="#services" role="menuitem">Services</a>
+    <a href="#zone-intervention" role="menuitem">Zone d'intervention</a>
+    <a href="#avis-clients" role="menuitem">Avis clients</a>
+    <a href="#presentation" role="menuitem">À propos</a>
+    <a href="#devis-rapide" role="menuitem">Devis rapide</a>
+    <a href="#contact" role="menuitem">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" aria-label="Accueil">
+    <div class="hero-inner">
+      <div class="hero-text fade-in">
+        <div class="hero-badge">Électricien certifié — Bordeaux</div>
+        <h1>Électricien fiable<br />à <em>Bordeaux</em></h1>
+        <p class="hero-sub">Interventions rapides et professionnelles pour tous vos besoins électriques.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Demander un devis</a>
+          <a href="#services" class="btn-secondary">En savoir plus</a>
+        </div>
+      </div>
+      <div class="hero-visual fade-in">
+        <div class="hero-icon-card">
+          <div class="hero-stat">
+            <div class="stat-num">5★</div>
+            <div class="stat-label">Note Google</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-num">21</div>
+            <div class="stat-label">Avis clients</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-num">⚡</div>
+            <div class="stat-label">Urgences 24h</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-num">✓</div>
+            <div class="stat-label">Certifié</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item"><span>⚡</span><span>Intervention rapide</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><span>🛡️</span><span>Travaux garantis</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><span>📋</span><span>Devis gratuit</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><span>✅</span><span>Mise aux normes</span></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="section" aria-label="Nos services">
+    <div class="section-inner">
+      <p class="section-label fade-in">Ce que nous faisons</p>
+      <h2 class="section-title fade-in">Nos Services</h2>
+      <div class="section-divider fade-in"></div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon">⚡</div>
+          <h3>Dépannage électrique urgent</h3>
+          <p>Intervention rapide pour vos urgences électriques.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🔌</div>
+          <h3>Installation électrique</h3>
+          <p>Mise en place de systèmes électriques sécurisés.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">📋</div>
+          <h3>Mise aux normes</h3>
+          <p>Conformité de vos installations aux normes actuelles.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🛡️</div>
+          <h3>Sécurité électrique</h3>
+          <p>Assurez la sécurité de vos installations électriques.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONE INTERVENTION -->
+  <section id="zone-intervention" class="section" aria-label="Zone d'intervention">
+    <div class="section-inner">
+      <p class="section-label fade-in">Où nous intervenons</p>
+      <h2 class="section-title fade-in">Zone d'intervention</h2>
+      <div class="section-divider fade-in"></div>
+      <div class="zone-inner">
+        <div class="zone-text fade-in">
+          <p>Basés à Bordeaux, nous intervenons rapidement sur l'ensemble de la métropole bordelaise et ses environs. Que vous soyez en centre-ville ou en périphérie, notre équipe se déplace chez vous dans les meilleurs délais.</p>
+          <p>Particuliers, professionnels, copropriétés — nous adaptons nos interventions à chaque situation pour vous offrir un service électrique de qualité, partout dans la région.</p>
+          <div class="zone-tags">
+            <span class="zone-tag">Bordeaux</span>
+            <span class="zone-tag">Mérignac</span>
+            <span class="zone-tag">Pessac</span>
+            <span class="zone-tag">Talence</span>
+            <span class="zone-tag">Bègles</span>
+            <span class="zone-tag">Villenave-d'Ornon</span>
+            <span class="zone-tag">Gradignan</span>
+            <span class="zone-tag">Lormont</span>
+          </div>
+        </div>
+        <div class="zone-map fade-in">
+          <iframe
+            src="https://maps.google.com/maps?q=44.8471717,-0.5934593&z=16&output=embed"
+            title="Localisation Monsieur Elec Bordeaux"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS CLIENTS -->
+  <section id="avis-clients" class="section" aria-label="Avis clients">
+    <div class="section-inner">
+      <p class="section-label fade-in">Ce que disent nos clients</p>
+      <h2 class="section-title fade-in">Avis Clients</h2>
+      <div class="section-divider fade-in"></div>
+      <div class="reviews-summary fade-in">
+        <div class="summary-score">5.0</div>
+        <div class="summary-right">
+          <div class="summary-stars">★★★★★</div>
+          <div class="summary-count">21 avis Google vérifiés</div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Vous pouvez ajouter Monsieur Elec dans vos contacts, ils sont parfaits ! Rapides, efficaces, un travail soigné et le tout avec le sourire. Un duo pro et très sympa que je recommande +++</p>
+          <div class="review-author">Geraud Bonnetier</div>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Merci à vous pour votre professionnalisme et efficacité. Jean-Larie et Cyril, deux vrais pros qui sont très aimables et a l'écoute du client. Le travail effectué est de haute qualité. Je recommande à 100%. 😄</p>
+          <div class="review-author">Amélie JARRY</div>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Très satisfaite de l'intervention à mon appartement, intervention rapide et très professionnelle avec mise en sécurité de mon installation De plus, professionnels très sympathiques, je recommande vivement!!</p>
+          <div class="review-author">Candice VIOLLEAU</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENTATION (ABOUT) -->
+  <section id="presentation" class="section" aria-label="À propos de Monsieur Elec">
+    <div class="section-inner">
+      <p class="section-label fade-in">Qui sommes-nous</p>
+      <h2 class="section-title fade-in">À propos de Monsieur Elec</h2>
+      <div class="section-divider fade-in"></div>
+      <div class="about-inner">
+        <div class="about-text fade-in">
+          <p>Monsieur Elec est votre partenaire de confiance pour tous vos travaux électriques à Bordeaux. Avec une équipe de professionnels qualifiés, nous assurons des interventions rapides et efficaces, tout en garantissant la sécurité et la satisfaction de nos clients.</p>
+          <p>Nous sommes fiers de notre réputation d'excellence et de notre engagement envers la qualité du service.</p>
+          <div class="about-features">
+            <div class="about-feature">Équipe de professionnels qualifiés</div>
+            <div class="about-feature">Interventions rapides et efficaces</div>
+            <div class="about-feature">Sécurité et satisfaction garanties</div>
+            <div class="about-feature">Réputation d'excellence à Bordeaux</div>
+          </div>
+        </div>
+        <div class="about-visual fade-in">
+          <div class="big-icon">⚡</div>
+          <h3>Votre électricien de confiance</h3>
+          <p>Disponibles du lundi au jeudi, de 09h00 à 19h00, pour tous vos besoins électriques à Bordeaux et ses environs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVIS RAPIDE -->
+  <section id="devis-rapide" aria-label="Demander un devis rapide">
+    <div class="section-inner" style="max-width:1200px;margin:0 auto;">
+      <h2 class="fade-in">Besoin d'un électricien à Bordeaux ?</h2>
+      <p class="fade-in">Contactez-nous dès maintenant pour obtenir un devis gratuit et sans engagement. Notre équipe répond rapidement à toutes vos demandes.</p>
+      <div class="devis-actions fade-in">
+        <a href="#contact" class="btn-devis">Demander un devis gratuit</a>
+        <a href="tel:+33782232299" class="btn-tel">📞 +33 7 82 23 22 99</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" aria-label="Contactez-nous">
+    <div class="section-inner">
+      <p class="section-label fade-in">Parlons de votre projet</p>
+      <h2 class="section-title fade-in">Contactez-nous</h2>
+      <div class="section-divider fade-in"></div>
+      <div class="contact-inner">
+        <div class="contact-info fade-in">
+          <h3>Informations de contact</h3>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div class="contact-detail-text">
+              <strong>Adresse</strong>
+              3 Rue Hériard Dubreuil<br />33000 Bordeaux, France
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div class="contact-detail-text">
+              <strong>Téléphone</strong>
+              <a href="tel:+33782232299">+33 7 82 23 22 99</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕐</div>
+            <div class="contact-detail-text">
+              <strong>Horaires d'ouverture</strong>
+              <table class="hours-table">
+                <tbody>
+                  <tr><td>Lundi</td><td>09:00 – 19:00</td></tr>
+                  <tr><td>Mardi</td><td>09:00 – 19:00</td></tr>
+                  <tr><td>Mercredi</td><td>09:00 – 19:00</td></tr>
+                  <tr><td>Jeudi</td><td>09:00 – 19:00</td></tr>
+                  <tr><td>Vendredi</td><td class="hours-closed">Fermé</td></tr>
+                  <tr><td>Samedi</td><td class="hours-closed">Fermé</td></tr>
+                  <tr><td>Dimanche</td><td class="hours-closed">Fermé</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap fade-in">
+          <h3>Envoyez-nous un message</h3>
+          <p class="form-note">Pour toute demande, veuillez nous appeler ou remplir notre formulaire de contact.</p>
+          <form id="contact-form" action="#" novalidate>
+            <div class="form-group">
+              <label for="name">Nom complet</label>
+              <input type="text" id="name" name="name" placeholder="Votre nom" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Adresse e-mail</label>
+              <input type="email" id="email" name="email" placeholder="votre@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Téléphone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+33 6 00 00 00 00" />
+            </div>
+            <div class="form-group">
+              <label for="message">Votre message</label>
+              <textarea id="message" name="message" placeholder="Décrivez votre besoin électrique..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Envoyer ma demande</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-brand">Monsieur <span>Elec</span></span>
+        <p>Votre électricien de confiance à Bordeaux. Interventions rapides, travaux soignés, satisfaction garantie.</p>
+        <div class="footer-rating">
+          <span class="stars">★★★★★</span>
+          <span class="score">5.0</span>
+          <span class="count">21 avis Google</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>3 Rue Hériard Dubreuil<br />33000 Bordeaux, France</p>
+        <p style="margin-top:8px;"><a href="tel:+33782232299">+33 7 82 23 22 99</a></p>
+        <p style="margin-top:8px;">
+          <a href="https://maps.google.com/?q=44.8471717,-0.5934593" target="_blank" rel="noopener">
+            📍 Voir sur Google Maps
+          </a>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horaires</h4>
+        <p>Lundi – Jeudi : 09:00 – 19:00</p>
+        <p>Vendredi : Fermé</p>
+        <p>Samedi : Fermé</p>
+        <p>Dimanche : Fermé</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Monsieur Elec — Tous droits réservés</p>
+      <p>Électricien à Bordeaux — 3 Rue Hériard Dubreuil, 33000 Bordeaux</p>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="purchase-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Fermer">×</button>
+      <h2 id="modal-title">Formulaire de contact</h2>
+      <p>
+        Merci pour votre message ! Notre formulaire de contact est activé après l'achat du site. Pour nous contacter dès maintenant, appelez-nous directement au <strong>+33 7 82 23 22 99</strong> ou cliquez sur le bouton ci-dessous pour activer cette fonctionnalité.
+      </p>
+      <a
+        href="mailto:team@kamkod.com?subject=Website%20Monsieur%20Elec%20%E2%80%94%20ChIJUympJfEnVQ0R8ZD3rK6cFhA"
+        class="modal-cta"
+      >
+        Activer le formulaire de contact
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // ── HAMBURGER MENU ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── SMOOTH SCROLL ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 60;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ── FADE IN ON SCROLL ──
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── CONTACT FORM MODAL ──
+    const modal = document.getElementById('purchase-modal');
+    const modalClose = document.getElementById('modal-close');
+    const contactForm = document.getElementById('contact-form');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    // ── NAVBAR SCROLL EFFECT ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.25)';
+      } else {
+        navbar.style.boxShadow = '0 2px 12px rgba(0,0,0,0.18)';
+      }
+    });
+  </script>
+</body>
+</html>
